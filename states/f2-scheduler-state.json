@@ -1,17 +1,17 @@
 {
   "stage": "F2-lifecycle-self-scheduler-state",
   "schema_version": "QMX-F2-STATE-0.1",
-  "created_at": "2026-12-07T08:11:02.495789+00:00",
-  "run_id": "nsl-f3-schedule-47777986713-attempt-1",
+  "created_at": "2026-12-08T01:59:39.277128+00:00",
+  "run_id": "nsl-f3-schedule-47967114682-attempt-1",
   "owner": {
     "mode": "external",
     "workflow": "F3 Low Frequency Self Scheduler Loop",
-    "run_id": "47777986713",
+    "run_id": "47967114682",
     "run_attempt": "1",
     "event_name": "schedule",
     "actor": "tong0202",
     "repository": "tong0202/qimingxing-test2-network-state-20260626-034447",
-    "sha": "6848c9e01723543f9b2166a5c5019cc5490faa9b",
+    "sha": "c33cba4b244fa47aec815b7d0acb490c09b9ffdd",
     "local": false
   },
   "source": {
@@ -28,30 +28,30 @@
       "retire"
     ]
   },
-  "scheduler_capsule_hash": "d74381058891bd39",
-  "scheduler_generation": 552,
+  "scheduler_capsule_hash": "8ab12ed1e629becc",
+  "scheduler_generation": 553,
   "memory_shadow_state": "awake",
   "child": {
     "exists": true,
-    "state": "retired",
-    "retired": true,
-    "vitality": 0,
-    "capsule_hash": "64c9dba864014d2c"
+    "state": "split_child",
+    "retired": false,
+    "vitality": 65,
+    "capsule_hash": "6b62566754659df8"
   },
-  "total_scheduler_ticks": 563,
+  "total_scheduler_ticks": 564,
   "selected_actions": [
-    "peer_check"
+    "split"
   ],
   "decision_count": 1,
   "decisions": [
     {
       "tick": 1,
-      "created_at": "2026-12-07T08:11:02.495689+00:00",
+      "created_at": "2026-12-08T01:59:39.277050+00:00",
       "candidates": [
         {
-          "action": "peer_check",
-          "score": 96,
-          "reason": "a lifecycle cycle ended and has not been peer-checked in F3",
+          "action": "split",
+          "score": 95,
+          "reason": "no active scheduler child exists; begin next low-risk lifecycle cycle",
           "allowed": true
         },
         {
@@ -61,33 +61,59 @@
           "allowed": true
         }
       ],
-      "selected_action": "peer_check",
-      "selected_score": 96,
-      "selected_reason": "a lifecycle cycle ended and has not been peer-checked in F3",
+      "selected_action": "split",
+      "selected_score": 95,
+      "selected_reason": "no active scheduler child exists; begin next low-risk lifecycle cycle",
       "execution_ok": true,
       "execution": {
         "ok": true,
-        "action": "peer_check",
-        "state_hash_ok": true,
-        "registry_hash_ok": true,
-        "child_hash_ok": true
+        "action": "split",
+        "write": {
+          "path": "states/f2-capsules/scheduler_child.json",
+          "existing_status": 200,
+          "ok": true,
+          "status": 200,
+          "error": "",
+          "commit_hash": "a8f815d1d362d1038d05563b015936dc588dd45d",
+          "content_sha": "4705312d9fb450d503ebb7add3ab1b7b74229ad6"
+        },
+        "verify": {
+          "path": "states/f2-capsules/scheduler_child.json",
+          "ok": true,
+          "status": 200,
+          "hash_field": "capsule_hash",
+          "expected": "6b62566754659df8",
+          "declared": "6b62566754659df8",
+          "computed": "6b62566754659df8",
+          "attempt_count": 1,
+          "observations": [
+            {
+              "status": 200,
+              "ok": true,
+              "declared": "6b62566754659df8",
+              "computed": "6b62566754659df8",
+              "error": ""
+            }
+          ]
+        },
+        "child_hash": "6b62566754659df8"
       },
-      "decision_hash": "5c383fe97ff716da",
+      "decision_hash": "1a0379885aa21f7d",
       "window_after": {
-        "window_count": 555,
+        "window_count": 556,
         "lifecycle_cycle_count": 139,
         "last_peer_check_cycle_count": 139,
         "scheduler_child": {
           "exists": true,
-          "state": "retired",
-          "retired": true,
-          "vitality": 0,
-          "capsule_hash": "64c9dba864014d2c"
+          "state": "split_child",
+          "retired": false,
+          "vitality": 65,
+          "capsule_hash": "6b62566754659df8"
         },
         "last_peer_check_hash": "1bace43c838cbde1"
       }
     }
   ],
   "truth_boundary": "F2 chooses low-risk lifecycle events from remote state; it is not self-executing without an external runner.",
-  "state_hash": "3f3ef3ea382664a4"
+  "state_hash": "ecb6b97d08669714"
 }
