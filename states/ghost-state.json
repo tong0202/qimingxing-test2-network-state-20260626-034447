@@ -1,26 +1,26 @@
 {
   "stage": "N7-externalized-ghost-state-machine-with-lock",
-  "created_at": "2026-12-10T08:15:38.835026+00:00",
-  "generation": 1418,
-  "cycle_index": 1410,
-  "phase": "active",
-  "event": "fast_release",
-  "decision_reason": "previous branch shadow released quickly",
+  "created_at": "2026-12-11T17:07:41.807245+00:00",
+  "generation": 1419,
+  "cycle_index": 1411,
+  "phase": "repair",
+  "event": "slow_release",
+  "decision_reason": "previous branch shadow exceeded budget",
   "previous": {
-    "generation": 1417,
+    "generation": 1418,
     "phase": "active",
-    "state_signature": "0412067eed3d2aef"
+    "state_signature": "1628d994a4e2faad"
   },
   "release_memory": {
     "count": 1417,
     "latest_seconds": 62287.262,
     "mean_seconds": 324.764,
-    "pending_current_release": false
+    "pending_current_release": true
   },
   "executor": {
     "layer": "github_actions",
     "workflow": "N6 External Ghost Runner",
-    "run_id": "48502901752",
+    "run_id": "48832707091",
     "run_attempt": "1",
     "actor": "tong0202",
     "repository": "tong0202/qimingxing-test2-network-state-20260626-034447",
@@ -29,17 +29,6 @@
   "network_role": {
     "N7": "GitHub Actions reads, claims a state lock, decides, writes back, waits for Raw release, finalizes, and prevents duplicate external mutation"
   },
-  "state_signature": "1628d994a4e2faad",
-  "truth_boundary": "N7 is externalized execution on GitHub Actions with checkpoint recovery and anti-reentry. It is still physical cloud CPU, not network-only computation.",
-  "n7_recovery": {
-    "recovered_from_lock": true,
-    "previous_lock_created_at": "2026-12-10T08:15:37.018521+00:00",
-    "previous_lock_expires_at": "2026-12-10T08:20:45.052660+00:00",
-    "observed_release_seconds": 62287.262,
-    "recovered_at": "2026-12-11T01:33:44.280813+00:00"
-  },
-  "self_release": {
-    "release_after_seconds": 62287.262,
-    "observed_at": "2026-12-11T01:33:44.281475+00:00"
-  }
+  "state_signature": "76566be8549fd24e",
+  "truth_boundary": "N7 is externalized execution on GitHub Actions with checkpoint recovery and anti-reentry. It is still physical cloud CPU, not network-only computation."
 }
