@@ -1,18 +1,229 @@
 {
   "ok": true,
-  "stage": "N7-breakpoint-recovery",
-  "started_at": "2026-12-11T01:33:42.578025+00:00",
-  "finished_at": "2026-12-11T01:33:46.700385+00:00",
-  "generation": 1418,
-  "recovered": true,
+  "stage": "N7-external-breakpoint-recovery-and-anti-reentry",
+  "started_at": "2026-12-11T17:07:39.772586+00:00",
+  "finished_at": "2026-12-11T17:07:49.404206+00:00",
+  "previous_generation": 1418,
+  "next_generation": 1419,
+  "decision": {
+    "phase": "repair",
+    "event": "slow_release",
+    "reason": "previous branch shadow exceeded budget"
+  },
+  "stale_lock_clear": null,
+  "lock": {
+    "acquire": {
+      "ok": true,
+      "status": 200,
+      "content_sha": "6c6ea67610b0b89fb76eeb3ac4b6ed60c0015d39"
+    },
+    "state_written_checkpoint": {
+      "ok": true,
+      "status": 200,
+      "error": ""
+    },
+    "final": {
+      "checkpoint": "completed",
+      "locked": false,
+      "ok": true,
+      "status": 200,
+      "error": ""
+    }
+  },
+  "write": {
+    "ok": true,
+    "status": 200,
+    "commit_hash": "c538717d3d5ce320dd8dccc9cd3e016da5d1aa53",
+    "content_sha": "a4873c29648ac3fd799acdbd649b1e261b93a298"
+  },
+  "commit_verify": {
+    "ok": true,
+    "generations": [
+      1419,
+      1419,
+      1419
+    ],
+    "x_cache": [
+      "MISS",
+      "HIT",
+      "HIT"
+    ],
+    "samples": [
+      {
+        "ok": true,
+        "status": 200,
+        "elapsed_ms": 115.68,
+        "generation": 1419,
+        "phase": "repair",
+        "state_signature": "76566be8549fd24e",
+        "body_sha16": "859ec9521f49e9d0",
+        "canonical_sha16": "9c623e8f6372659f",
+        "payload": {
+          "stage": "N7-externalized-ghost-state-machine-with-lock",
+          "created_at": "2026-12-11T17:07:41.807245+00:00",
+          "generation": 1419,
+          "cycle_index": 1411,
+          "phase": "repair",
+          "event": "slow_release",
+          "decision_reason": "previous branch shadow exceeded budget",
+          "previous": {
+            "generation": 1418,
+            "phase": "active",
+            "state_signature": "1628d994a4e2faad"
+          },
+          "release_memory": {
+            "count": 1417,
+            "latest_seconds": 62287.262,
+            "mean_seconds": 324.764,
+            "pending_current_release": true
+          },
+          "executor": {
+            "layer": "github_actions",
+            "workflow": "N6 External Ghost Runner",
+            "run_id": "48832707091",
+            "run_attempt": "1",
+            "actor": "tong0202",
+            "repository": "tong0202/qimingxing-test2-network-state-20260626-034447",
+            "server_url": "https://github.com"
+          },
+          "network_role": {
+            "N7": "GitHub Actions reads, claims a state lock, decides, writes back, waits for Raw release, finalizes, and prevents duplicate external mutation"
+          },
+          "state_signature": "76566be8549fd24e",
+          "truth_boundary": "N7 is externalized execution on GitHub Actions with checkpoint recovery and anti-reentry. It is still physical cloud CPU, not network-only computation."
+        },
+        "headers": {
+          "cache-control": "max-age=300",
+          "etag": "\"9457fb7fe9e28e78a269d6f9addf130216a21b5660a9b78cc178ed9948ee1bb6\"",
+          "x-cache": "MISS",
+          "x-served-by": "cache-iad-kcgs7200128-IAD",
+          "via": "1.1 varnish",
+          "expires": "Fri, 11 Dec 2026 17:12:44 GMT"
+        },
+        "error": "",
+        "index": 1,
+        "sampled_at": "2026-12-11T17:07:44.524870+00:00"
+      },
+      {
+        "ok": true,
+        "status": 200,
+        "elapsed_ms": 30.67,
+        "generation": 1419,
+        "phase": "repair",
+        "state_signature": "76566be8549fd24e",
+        "body_sha16": "859ec9521f49e9d0",
+        "canonical_sha16": "9c623e8f6372659f",
+        "payload": {
+          "stage": "N7-externalized-ghost-state-machine-with-lock",
+          "created_at": "2026-12-11T17:07:41.807245+00:00",
+          "generation": 1419,
+          "cycle_index": 1411,
+          "phase": "repair",
+          "event": "slow_release",
+          "decision_reason": "previous branch shadow exceeded budget",
+          "previous": {
+            "generation": 1418,
+            "phase": "active",
+            "state_signature": "1628d994a4e2faad"
+          },
+          "release_memory": {
+            "count": 1417,
+            "latest_seconds": 62287.262,
+            "mean_seconds": 324.764,
+            "pending_current_release": true
+          },
+          "executor": {
+            "layer": "github_actions",
+            "workflow": "N6 External Ghost Runner",
+            "run_id": "48832707091",
+            "run_attempt": "1",
+            "actor": "tong0202",
+            "repository": "tong0202/qimingxing-test2-network-state-20260626-034447",
+            "server_url": "https://github.com"
+          },
+          "network_role": {
+            "N7": "GitHub Actions reads, claims a state lock, decides, writes back, waits for Raw release, finalizes, and prevents duplicate external mutation"
+          },
+          "state_signature": "76566be8549fd24e",
+          "truth_boundary": "N7 is externalized execution on GitHub Actions with checkpoint recovery and anti-reentry. It is still physical cloud CPU, not network-only computation."
+        },
+        "headers": {
+          "cache-control": "max-age=300",
+          "etag": "\"9457fb7fe9e28e78a269d6f9addf130216a21b5660a9b78cc178ed9948ee1bb6\"",
+          "x-cache": "HIT",
+          "x-served-by": "cache-iad-khef600020-IAD",
+          "via": "1.1 varnish",
+          "expires": "Fri, 11 Dec 2026 17:12:45 GMT"
+        },
+        "error": "",
+        "index": 2,
+        "sampled_at": "2026-12-11T17:07:45.555851+00:00"
+      },
+      {
+        "ok": true,
+        "status": 200,
+        "elapsed_ms": 22.59,
+        "generation": 1419,
+        "phase": "repair",
+        "state_signature": "76566be8549fd24e",
+        "body_sha16": "859ec9521f49e9d0",
+        "canonical_sha16": "9c623e8f6372659f",
+        "payload": {
+          "stage": "N7-externalized-ghost-state-machine-with-lock",
+          "created_at": "2026-12-11T17:07:41.807245+00:00",
+          "generation": 1419,
+          "cycle_index": 1411,
+          "phase": "repair",
+          "event": "slow_release",
+          "decision_reason": "previous branch shadow exceeded budget",
+          "previous": {
+            "generation": 1418,
+            "phase": "active",
+            "state_signature": "1628d994a4e2faad"
+          },
+          "release_memory": {
+            "count": 1417,
+            "latest_seconds": 62287.262,
+            "mean_seconds": 324.764,
+            "pending_current_release": true
+          },
+          "executor": {
+            "layer": "github_actions",
+            "workflow": "N6 External Ghost Runner",
+            "run_id": "48832707091",
+            "run_attempt": "1",
+            "actor": "tong0202",
+            "repository": "tong0202/qimingxing-test2-network-state-20260626-034447",
+            "server_url": "https://github.com"
+          },
+          "network_role": {
+            "N7": "GitHub Actions reads, claims a state lock, decides, writes back, waits for Raw release, finalizes, and prevents duplicate external mutation"
+          },
+          "state_signature": "76566be8549fd24e",
+          "truth_boundary": "N7 is externalized execution on GitHub Actions with checkpoint recovery and anti-reentry. It is still physical cloud CPU, not network-only computation."
+        },
+        "headers": {
+          "cache-control": "max-age=300",
+          "etag": "\"9457fb7fe9e28e78a269d6f9addf130216a21b5660a9b78cc178ed9948ee1bb6\"",
+          "x-cache": "HIT",
+          "x-served-by": "cache-iad-kiad7000109-IAD",
+          "via": "1.1 varnish",
+          "expires": "Fri, 11 Dec 2026 17:12:46 GMT"
+        },
+        "error": "",
+        "index": 3,
+        "sampled_at": "2026-12-11T17:07:46.578728+00:00"
+      }
+    ]
+  },
   "branch_release": {
     "released": true,
-    "release_after_seconds": 0.09,
+    "release_after_seconds": 0.11,
     "branch_generations": [
-      1418
+      1419
     ],
     "branch_signatures": [
-      "ab0283dd2633e164"
+      "76566be8549fd24e"
     ],
     "branch_x_cache": [
       "MISS"
@@ -20,40 +231,40 @@
     "samples": [
       {
         "index": 1,
-        "sampled_at": "2026-12-11T01:33:44.280781+00:00",
-        "elapsed_since_write": 0.09,
+        "sampled_at": "2026-12-11T17:07:46.688417+00:00",
+        "elapsed_since_write": 0.11,
         "branch": {
           "ok": true,
           "status": 200,
-          "elapsed_ms": 87.92,
-          "generation": 1418,
-          "phase": "active",
-          "state_signature": "ab0283dd2633e164",
-          "body_sha16": "f1804fcde9e327cb",
-          "canonical_sha16": "693a6303b2a61473",
+          "elapsed_ms": 109.5,
+          "generation": 1419,
+          "phase": "repair",
+          "state_signature": "76566be8549fd24e",
+          "body_sha16": "859ec9521f49e9d0",
+          "canonical_sha16": "9c623e8f6372659f",
           "payload": {
             "stage": "N7-externalized-ghost-state-machine-with-lock",
-            "created_at": "2026-12-10T08:15:38.835026+00:00",
-            "generation": 1418,
-            "cycle_index": 1410,
-            "phase": "active",
-            "event": "fast_release",
-            "decision_reason": "previous branch shadow released quickly",
+            "created_at": "2026-12-11T17:07:41.807245+00:00",
+            "generation": 1419,
+            "cycle_index": 1411,
+            "phase": "repair",
+            "event": "slow_release",
+            "decision_reason": "previous branch shadow exceeded budget",
             "previous": {
-              "generation": 1417,
+              "generation": 1418,
               "phase": "active",
-              "state_signature": "0412067eed3d2aef"
+              "state_signature": "1628d994a4e2faad"
             },
             "release_memory": {
-              "count": 1416,
-              "latest_seconds": 0.13,
-              "mean_seconds": 281.005,
+              "count": 1417,
+              "latest_seconds": 62287.262,
+              "mean_seconds": 324.764,
               "pending_current_release": true
             },
             "executor": {
               "layer": "github_actions",
               "workflow": "N6 External Ghost Runner",
-              "run_id": "48502901752",
+              "run_id": "48832707091",
               "run_attempt": "1",
               "actor": "tong0202",
               "repository": "tong0202/qimingxing-test2-network-state-20260626-034447",
@@ -62,16 +273,16 @@
             "network_role": {
               "N7": "GitHub Actions reads, claims a state lock, decides, writes back, waits for Raw release, finalizes, and prevents duplicate external mutation"
             },
-            "state_signature": "ab0283dd2633e164",
+            "state_signature": "76566be8549fd24e",
             "truth_boundary": "N7 is externalized execution on GitHub Actions with checkpoint recovery and anti-reentry. It is still physical cloud CPU, not network-only computation."
           },
           "headers": {
             "cache-control": "max-age=300",
-            "etag": "\"85d5193ba6927f3a1b2520fd7ebd990c7e8f33847741bf6b7e5a6cfb08380ee8\"",
+            "etag": "\"9457fb7fe9e28e78a269d6f9addf130216a21b5660a9b78cc178ed9948ee1bb6\"",
             "x-cache": "MISS",
-            "x-served-by": "cache-iad-kiad7000213-IAD",
+            "x-served-by": "cache-iad-kcgs7200055-IAD",
             "via": "1.1 varnish",
-            "expires": "Fri, 11 Dec 2026 01:38:44 GMT"
+            "expires": "Fri, 11 Dec 2026 17:12:46 GMT"
           },
           "error": ""
         },
@@ -84,34 +295,29 @@
     "status": 200,
     "error": ""
   },
-  "lock_update": {
-    "ok": true,
-    "status": 200,
-    "error": ""
-  },
   "final_state": {
     "stage": "N7-externalized-ghost-state-machine-with-lock",
-    "created_at": "2026-12-10T08:15:38.835026+00:00",
-    "generation": 1418,
-    "cycle_index": 1410,
-    "phase": "active",
-    "event": "fast_release",
-    "decision_reason": "previous branch shadow released quickly",
+    "created_at": "2026-12-11T17:07:41.807245+00:00",
+    "generation": 1419,
+    "cycle_index": 1411,
+    "phase": "repair",
+    "event": "slow_release",
+    "decision_reason": "previous branch shadow exceeded budget",
     "previous": {
-      "generation": 1417,
+      "generation": 1418,
       "phase": "active",
-      "state_signature": "0412067eed3d2aef"
+      "state_signature": "1628d994a4e2faad"
     },
     "release_memory": {
-      "count": 1417,
-      "latest_seconds": 62287.262,
-      "mean_seconds": 324.764,
+      "count": 1418,
+      "latest_seconds": 0.11,
+      "mean_seconds": 324.535,
       "pending_current_release": false
     },
     "executor": {
       "layer": "github_actions",
       "workflow": "N6 External Ghost Runner",
-      "run_id": "48502901752",
+      "run_id": "48832707091",
       "run_attempt": "1",
       "actor": "tong0202",
       "repository": "tong0202/qimingxing-test2-network-state-20260626-034447",
@@ -120,19 +326,12 @@
     "network_role": {
       "N7": "GitHub Actions reads, claims a state lock, decides, writes back, waits for Raw release, finalizes, and prevents duplicate external mutation"
     },
-    "state_signature": "1628d994a4e2faad",
+    "state_signature": "f4be3147349a6afc",
     "truth_boundary": "N7 is externalized execution on GitHub Actions with checkpoint recovery and anti-reentry. It is still physical cloud CPU, not network-only computation.",
-    "n7_recovery": {
-      "recovered_from_lock": true,
-      "previous_lock_created_at": "2026-12-10T08:15:37.018521+00:00",
-      "previous_lock_expires_at": "2026-12-10T08:20:45.052660+00:00",
-      "observed_release_seconds": 62287.262,
-      "recovered_at": "2026-12-11T01:33:44.280813+00:00"
-    },
     "self_release": {
-      "release_after_seconds": 62287.262,
-      "observed_at": "2026-12-11T01:33:44.281475+00:00"
+      "release_after_seconds": 0.11,
+      "observed_at": "2026-12-11T17:07:46.689175+00:00"
     }
   },
-  "truth_boundary": "N7 recovered an unfinished GitHub Actions state write. This is external checkpoint recovery, not hardware-free execution."
+  "truth_boundary": "N7 proves external checkpointing and anti-reentry on GitHub Actions. It still uses GitHub cloud CPU and does not prove hardware-free network computation."
 }
