@@ -1,17 +1,17 @@
 {
   "stage": "F3-lowfreq-self-scheduler-loop-state",
   "schema_version": "QMX-F3-STATE-0.1",
-  "created_at": "2026-12-22T14:00:04.962046+00:00",
-  "run_id": "nsl-f3-schedule-51076088164-attempt-1",
+  "created_at": "2026-12-22T23:06:36.492332+00:00",
+  "run_id": "nsl-f3-schedule-51193689605-attempt-1",
   "owner": {
     "mode": "external",
     "workflow": "F3 Low Frequency Self Scheduler Loop",
-    "run_id": "51076088164",
+    "run_id": "51193689605",
     "run_attempt": "1",
     "event_name": "schedule",
     "actor": "tong0202",
     "repository": "tong0202/qimingxing-test2-network-state-20260626-034447",
-    "sha": "8e548bd8022a4b84181869b6eb7c81e85f0da484",
+    "sha": "2549826cc0a68b04a258565331642657cca5380a",
     "local": false
   },
   "mainline_contract": {
@@ -22,22 +22,22 @@
     },
     "rule": "F stages define the current product direction; L and E are supporting infrastructure unless a later F stage explicitly depends on them."
   },
-  "previous_state_hash": "691b6189427ca311",
+  "previous_state_hash": "9bcce530d8d339e6",
   "source_f1_state_hash": "1bace43c838cbde1",
-  "f2_state_hash": "07a2dda2b74ebdaf",
-  "f2_ledger_hash": "aa1aa48833a41e74",
-  "f3_capsule_hash": "ac61ec72afc3d052",
-  "window_count": 586,
+  "f2_state_hash": "6e2fd3806e50ae11",
+  "f2_ledger_hash": "6875ae395491abab",
+  "f3_capsule_hash": "6b7e44a471e66f88",
+  "window_count": 587,
   "windows_executed_this_run": 1,
   "lifecycle_cycle_count": 147,
-  "last_peer_check_cycle_count": 146,
+  "last_peer_check_cycle_count": 147,
   "selected_actions": [
-    "retire"
+    "peer_check"
   ],
   "decision_count": 1,
   "all_decisions_ok": true,
   "scheduler_state": {
-    "scheduler_generation": 583,
+    "scheduler_generation": 584,
     "created_by_run_id": "nsl-f3-local-20260628190050",
     "source_f1_state_hash": "1bace43c838cbde1",
     "source_f1_event_order": [
@@ -59,19 +59,19 @@
       "capsule_hash": "a0417fd550a11285"
     },
     "last_peer_check_hash": "1bace43c838cbde1",
-    "total_scheduler_ticks": 594,
-    "last_selected_action": "retire",
-    "last_peer_check_cycle_count": 146
+    "total_scheduler_ticks": 595,
+    "last_selected_action": "peer_check",
+    "last_peer_check_cycle_count": 147
   },
   "decisions": [
     {
       "tick": 1,
-      "created_at": "2026-12-22T14:00:01.364924+00:00",
+      "created_at": "2026-12-22T23:06:33.478026+00:00",
       "candidates": [
         {
-          "action": "retire",
-          "score": 92,
-          "reason": "active scheduler child vitality reached retirement threshold",
+          "action": "peer_check",
+          "score": 96,
+          "reason": "a lifecycle cycle ended and has not been peer-checked in F3",
           "allowed": true
         },
         {
@@ -81,48 +81,22 @@
           "allowed": true
         }
       ],
-      "selected_action": "retire",
-      "selected_score": 92,
-      "selected_reason": "active scheduler child vitality reached retirement threshold",
+      "selected_action": "peer_check",
+      "selected_score": 96,
+      "selected_reason": "a lifecycle cycle ended and has not been peer-checked in F3",
       "execution_ok": true,
       "execution": {
         "ok": true,
-        "action": "retire",
-        "write": {
-          "path": "states/f2-capsules/scheduler_child.json",
-          "existing_status": 200,
-          "ok": true,
-          "status": 200,
-          "error": "",
-          "commit_hash": "e822665124242d32c79131ca354ac818f005701f",
-          "content_sha": "63e5be6a3acdadb7b3287f991166788290b9b699"
-        },
-        "verify": {
-          "path": "states/f2-capsules/scheduler_child.json",
-          "ok": true,
-          "status": 200,
-          "hash_field": "capsule_hash",
-          "expected": "a0417fd550a11285",
-          "declared": "a0417fd550a11285",
-          "computed": "a0417fd550a11285",
-          "attempt_count": 1,
-          "observations": [
-            {
-              "status": 200,
-              "ok": true,
-              "declared": "a0417fd550a11285",
-              "computed": "a0417fd550a11285",
-              "error": ""
-            }
-          ]
-        },
-        "child_hash": "a0417fd550a11285"
+        "action": "peer_check",
+        "state_hash_ok": true,
+        "registry_hash_ok": true,
+        "child_hash_ok": true
       },
-      "decision_hash": "845a5337e1ac10ff",
+      "decision_hash": "2bef6963e80e761c",
       "window_after": {
-        "window_count": 586,
+        "window_count": 587,
         "lifecycle_cycle_count": 147,
-        "last_peer_check_cycle_count": 146,
+        "last_peer_check_cycle_count": 147,
         "scheduler_child": {
           "exists": true,
           "state": "retired",
@@ -135,5 +109,5 @@
     }
   ],
   "truth_boundary": "F3 proves state continuity across scheduler wake windows over mutable remote anchors; it is not endpoint-free or CPU-free execution.",
-  "state_hash": "9bcce530d8d339e6"
+  "state_hash": "5c144bdaeccbba0e"
 }
