@@ -1,17 +1,17 @@
 {
   "stage": "F2-lifecycle-self-scheduler-state",
   "schema_version": "QMX-F2-STATE-0.1",
-  "created_at": "2026-12-26T13:02:40.102173+00:00",
-  "run_id": "nsl-f3-schedule-51951489677-attempt-1",
+  "created_at": "2026-12-26T21:49:47.756607+00:00",
+  "run_id": "nsl-f3-schedule-52013690191-attempt-1",
   "owner": {
     "mode": "external",
     "workflow": "F3 Low Frequency Self Scheduler Loop",
-    "run_id": "51951489677",
+    "run_id": "52013690191",
     "run_attempt": "1",
     "event_name": "schedule",
     "actor": "tong0202",
     "repository": "tong0202/qimingxing-test2-network-state-20260626-034447",
-    "sha": "8f8d47e031b709ac125a4e0b9b10d6480a6a6b61",
+    "sha": "8519c89938ba902134d8e542981621986ef2afba",
     "local": false
   },
   "source": {
@@ -28,8 +28,8 @@
       "retire"
     ]
   },
-  "scheduler_capsule_hash": "bfb492a23fac4cb7",
-  "scheduler_generation": 595,
+  "scheduler_capsule_hash": "c1b7926e1c5dcc37",
+  "scheduler_generation": 596,
   "memory_shadow_state": "awake",
   "child": {
     "exists": true,
@@ -38,20 +38,20 @@
     "vitality": 0,
     "capsule_hash": "f81847a3d0c3e46c"
   },
-  "total_scheduler_ticks": 606,
+  "total_scheduler_ticks": 607,
   "selected_actions": [
-    "retire"
+    "peer_check"
   ],
   "decision_count": 1,
   "decisions": [
     {
       "tick": 1,
-      "created_at": "2026-12-26T13:02:40.102083+00:00",
+      "created_at": "2026-12-26T21:49:47.756544+00:00",
       "candidates": [
         {
-          "action": "retire",
-          "score": 92,
-          "reason": "active scheduler child vitality reached retirement threshold",
+          "action": "peer_check",
+          "score": 96,
+          "reason": "a lifecycle cycle ended and has not been peer-checked in F3",
           "allowed": true
         },
         {
@@ -61,48 +61,22 @@
           "allowed": true
         }
       ],
-      "selected_action": "retire",
-      "selected_score": 92,
-      "selected_reason": "active scheduler child vitality reached retirement threshold",
+      "selected_action": "peer_check",
+      "selected_score": 96,
+      "selected_reason": "a lifecycle cycle ended and has not been peer-checked in F3",
       "execution_ok": true,
       "execution": {
         "ok": true,
-        "action": "retire",
-        "write": {
-          "path": "states/f2-capsules/scheduler_child.json",
-          "existing_status": 200,
-          "ok": true,
-          "status": 200,
-          "error": "",
-          "commit_hash": "379d021aa398c063a0072e439f131249d21deca0",
-          "content_sha": "836a9c4a8522693ea2cdcab576889894d564fc39"
-        },
-        "verify": {
-          "path": "states/f2-capsules/scheduler_child.json",
-          "ok": true,
-          "status": 200,
-          "hash_field": "capsule_hash",
-          "expected": "f81847a3d0c3e46c",
-          "declared": "f81847a3d0c3e46c",
-          "computed": "f81847a3d0c3e46c",
-          "attempt_count": 1,
-          "observations": [
-            {
-              "status": 200,
-              "ok": true,
-              "declared": "f81847a3d0c3e46c",
-              "computed": "f81847a3d0c3e46c",
-              "error": ""
-            }
-          ]
-        },
-        "child_hash": "f81847a3d0c3e46c"
+        "action": "peer_check",
+        "state_hash_ok": true,
+        "registry_hash_ok": true,
+        "child_hash_ok": true
       },
-      "decision_hash": "1428e23bb6cff2c4",
+      "decision_hash": "e75e62a215f6f526",
       "window_after": {
-        "window_count": 598,
+        "window_count": 599,
         "lifecycle_cycle_count": 150,
-        "last_peer_check_cycle_count": 149,
+        "last_peer_check_cycle_count": 150,
         "scheduler_child": {
           "exists": true,
           "state": "retired",
@@ -115,5 +89,5 @@
     }
   ],
   "truth_boundary": "F2 chooses low-risk lifecycle events from remote state; it is not self-executing without an external runner.",
-  "state_hash": "4395faf14e109239"
+  "state_hash": "aedf574ae4c6821c"
 }
