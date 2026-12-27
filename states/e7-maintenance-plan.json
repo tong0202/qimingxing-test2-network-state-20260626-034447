@@ -1,18 +1,18 @@
 {
   "stage": "E7-maintenance-plan",
   "schema_version": "QMX-E7-PLAN-0.1",
-  "created_at": "2026-12-27T09:10:46.633708+00:00",
-  "run_id": "nsl-e7-schedule-52086121514-attempt-1",
-  "generation": 3461,
+  "created_at": "2026-12-27T15:44:24.318814+00:00",
+  "run_id": "nsl-e7-schedule-52132208787-attempt-1",
+  "generation": 3462,
   "owner": {
     "mode": "external",
-    "workflow": "E7 Controlled Vitals Self Maintenance",
-    "run_id": "52086121514",
+    "workflow": "E7.1 External Wake Timer",
+    "run_id": "52132208787",
     "run_attempt": "1",
     "event_name": "schedule",
     "actor": "tong0202",
     "repository": "tong0202/qimingxing-test2-network-state-20260626-034447",
-    "sha": "1c3a0da4edd203efc4f573f2d8549983a2746129",
+    "sha": "e8fd9df23380dd0769dc00eb26571b8bd65dcdda",
     "local": false
   },
   "source_summary": [
@@ -24,16 +24,16 @@
         "required": true,
         "ok": true,
         "field": "last_run_hash",
-        "expected": "73ce95ba0af9d4fb",
-        "observed": "73ce95ba0af9d4fb"
+        "expected": "447a69c5353ee84d",
+        "observed": "447a69c5353ee84d"
       },
       "summary": {
-        "run_id": "nsl-e6-schedule-52068536546-attempt-1",
-        "ok": true,
+        "run_id": "nsl-e6-schedule-52118515410-attempt-1",
+        "ok": false,
         "event_name": "schedule",
-        "generation": 572,
-        "state_hash": "298f2f3dbe3c33a4",
-        "bus_ok": true,
+        "generation": 573,
+        "state_hash": "b137c4b9f7472e05",
+        "bus_ok": false,
         "e5_schedule_observed": true,
         "global_lock_released": true
       }
@@ -46,16 +46,16 @@
         "required": true,
         "ok": true,
         "field": "report_hash",
-        "expected": "c703f3a81b31a3b6",
-        "observed": "c703f3a81b31a3b6"
+        "expected": "aa818ce4718af777",
+        "observed": "aa818ce4718af777"
       },
       "summary": {
-        "run_id": "nsl-e6-schedule-52068536546-attempt-1",
-        "ok": true,
-        "generation": 572,
+        "run_id": "nsl-e6-schedule-52118515410-attempt-1",
+        "ok": false,
+        "generation": 573,
         "source_count": 8,
-        "bus_ok": true,
-        "report_hash": "c703f3a81b31a3b6"
+        "bus_ok": false,
+        "report_hash": "aa818ce4718af777"
       }
     },
     {
@@ -66,14 +66,14 @@
         "required": true,
         "ok": true,
         "field": "state_hash",
-        "expected": "298f2f3dbe3c33a4",
-        "observed": "298f2f3dbe3c33a4"
+        "expected": "b137c4b9f7472e05",
+        "observed": "b137c4b9f7472e05"
       },
       "summary": {
-        "run_id": "nsl-e6-schedule-52068536546-attempt-1",
-        "generation": 572,
-        "state_hash": "298f2f3dbe3c33a4",
-        "bus_ok": true
+        "run_id": "nsl-e6-schedule-52118515410-attempt-1",
+        "generation": 573,
+        "state_hash": "b137c4b9f7472e05",
+        "bus_ok": false
       }
     },
     {
@@ -84,13 +84,13 @@
         "required": true,
         "ok": true,
         "field": "state_hash",
-        "expected": "b8bade7916acc542",
-        "observed": "b8bade7916acc542"
+        "expected": "13bb481d2c4e1719",
+        "observed": "13bb481d2c4e1719"
       },
       "summary": {
-        "run_id": "nsl-e7-schedule-52083268929-attempt-1",
-        "generation": 3460,
-        "state_hash": "b8bade7916acc542",
+        "run_id": "nsl-e7-schedule-52086121514-attempt-1",
+        "generation": 3461,
+        "state_hash": "13bb481d2c4e1719",
         "maintenance_ok": true
       }
     }
@@ -99,17 +99,17 @@
     "required_reads_ok": true,
     "required_hashes_ok": true,
     "truth_boundaries_ok": true,
-    "e6_last_ok": true,
-    "e6_report_ok": true,
-    "e6_bus_state_ok": true,
+    "e6_last_ok": false,
+    "e6_report_ok": false,
+    "e6_bus_state_ok": false,
     "e6_schedule_observed": true,
     "e5_schedule_observed": true,
     "global_lock_released": true,
     "logic_ready": true,
-    "maintenance_ready": true,
+    "maintenance_ready": false,
     "signals": {
-      "CONTROLLED_SELF_MAINTENANCE_READY": true,
-      "E6_VITALS_HEALTHY": true,
+      "CONTROLLED_SELF_MAINTENANCE_READY": false,
+      "E6_VITALS_HEALTHY": false,
       "NATURAL_WAKE_CHAIN_OBSERVED": true,
       "NO_CORE_MUTATION_ALLOWED": true,
       "ONLY_LOW_RISK_ACTIONS_EXECUTABLE": true
@@ -139,36 +139,12 @@
   },
   "actions": [
     {
-      "id": "e7-low-001",
-      "action": "record_vitals_health",
-      "risk": "low",
-      "auto_execute": true,
-      "reason": "E6 vitals bus is healthy and hash-verified.",
-      "allowed_by": "LOW_RISK_ALLOWLIST"
-    },
-    {
-      "id": "e7-low-002",
-      "action": "refresh_vitals_snapshot",
-      "risk": "low",
-      "auto_execute": true,
-      "reason": "Write an auditable E7 snapshot so future wakeups can read one maintenance state.",
-      "allowed_by": "LOW_RISK_ALLOWLIST"
-    },
-    {
-      "id": "e7-low-003",
-      "action": "record_noop_repair",
-      "risk": "low",
-      "auto_execute": true,
-      "reason": "No repair is required; record a no-op repair receipt instead of changing core state.",
-      "allowed_by": "LOW_RISK_ALLOWLIST"
-    },
-    {
-      "id": "e7-low-004",
-      "action": "record_next_wakeup_hint",
-      "risk": "low",
-      "auto_execute": true,
-      "reason": "Record that the next E7 window may continue from the latest E6 generation.",
-      "allowed_by": "LOW_RISK_ALLOWLIST"
+      "id": "e7-medium-001",
+      "action": "request_e6_rerun",
+      "risk": "medium",
+      "auto_execute": false,
+      "reason": "E6 vitals are not fully healthy; request a controlled rerun proposal instead of mutating state.",
+      "allowed_by": "MEDIUM_RISK_REVIEW_REQUIRED"
     }
   ],
   "blocked_actions": [
@@ -197,10 +173,10 @@
       "reason": "E7 is not allowed to modify core capsules, schedules, permissions, or delete remote state."
     }
   ],
-  "low_risk_auto_count": 4,
-  "medium_review_count": 0,
+  "low_risk_auto_count": 0,
+  "medium_review_count": 1,
   "high_risk_blocked_count": 4,
-  "plan_ok": true,
+  "plan_ok": false,
   "truth_boundary": "E7 plans only controlled low-risk maintenance from E6 vitals. It does not modify core capsules, code, schedules, permissions, or prove CPU-free network self-execution.",
-  "plan_hash": "7cae9267bd682691"
+  "plan_hash": "df1a3bf8c79ee04b"
 }
