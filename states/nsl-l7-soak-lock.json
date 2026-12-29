@@ -1,7 +1,7 @@
 {
   "stage": "L7-natural-cron-soak-lock",
-  "locked": true,
-  "checkpoint": "running",
+  "locked": false,
+  "checkpoint": "completed",
   "run_id": "nsl-l7-schedule-52564308228-attempt-1",
   "owner": {
     "workflow": "L7 Natural Cron Soak",
@@ -14,18 +14,10 @@
     "sha": "94a9b7e27970e87456dee702d3092d5b839ada6b"
   },
   "created_at": "2026-12-29T16:30:50.414104+00:00",
-  "updated_at": "2026-12-29T16:30:50.414108+00:00",
+  "updated_at": "2026-12-29T16:30:55.535974+00:00",
   "expires_at": "2026-12-29T16:45:50.414111+00:00",
   "ttl_seconds": 900,
   "events": [
-    {
-      "at": "2026-12-26T19:50:22.665679+00:00",
-      "event": "lock_released",
-      "checkpoint": "failed",
-      "details": {
-        "ok": false
-      }
-    },
     {
       "at": "2026-12-26T23:07:38.708898+00:00",
       "event": "lock_acquired",
@@ -262,8 +254,17 @@
         "server_url": "https://github.com",
         "sha": "94a9b7e27970e87456dee702d3092d5b839ada6b"
       }
+    },
+    {
+      "at": "2026-12-29T16:30:55.535961+00:00",
+      "event": "lock_released",
+      "checkpoint": "completed",
+      "details": {
+        "ok": true
+      }
     }
   ],
   "truth_boundary": "This lock prevents overlapping GitHub Actions cron executions. It is not CPU-free network computation.",
-  "stale_lock_recovered": false
+  "stale_lock_recovered": false,
+  "released_at": "2026-12-29T16:30:55.535976+00:00"
 }
